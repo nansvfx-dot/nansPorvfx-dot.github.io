@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nans | Vidéaste & Monteur VFX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;600&display=swap');
+        
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-purple: #b300ff;
+            --dark-bg: #0a0a12;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .gradient-border {
+            position: relative;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.3);
+        }
+        
+        .project-overlay {
+            background: linear-gradient(to top, rgba(10, 10, 18, 0.9) 20%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .neon-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .neon-btn:hover {
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(0, 240, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        
+        .neon-btn:hover::before {
+            left: 100%;
+            top: 100%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .modal {
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            background: rgba(20, 20, 30, 0.7);
+            backdrop-filter: blur(10px);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.2);
+        }
+        
+        .service-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: var(--neon-blue);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black bg-opacity-80 backdrop-filter backdrop-blur-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold gradient-text">NANS</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-white hover:text-blue-300">Accueil</a>
+                <a href="#about" class="nav-link text-white hover:text-blue-300">À propos</a>
+                <a href="#portfolio" class="nav-link text-white hover:text-blue-300">Portfolio</a>
+                <a href="#services" class="nav-link text-white hover:text-blue-300">Services</a>
+                <a href="#contact" class="nav-link text-white hover:text-blue-300">Contact</a>
+            </div>
+            <button class="md:hidden text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <video autoplay muted loop class="absolute w-full h-full object-cover -z-10">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-background-with-moving-lines-1764-large.mp4" type="video/mp4">
+        </video>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+                <span class="gradient-text">Nans VFX</span> donne vie à vos visions
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto">
+                Création de contenu vidéo immersif avec des effets spéciaux époustouflants et un montage créatif.
+            </p>
+            <a href="#portfolio" class="neon-btn inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:shadow-lg">
+                Voir mes projets
+            </a>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-white"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-gray-900 to-black">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <div class="relative gradient-border rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Nans au travail" 
+                             class="w-full h-auto rounded-xl transform hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70"></div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-bold mb-6 gradient-text">Qui suis-je ?</h2>
+                    <p class="text-lg mb-8">
+                        Je m’appelle Nans, je suis freelance vidéaste et monteur vidéo. J’aime raconter des histoires à travers l’image et le montage, en donnant vie aux projets avec créativité et précision. Travailler sur chaque détail pour que la vidéo soit fluide et captivante, c’est ce qui me passionne au quotidien.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            <span>After Effects Expert</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            <span>Premiere Pro</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            <span>Photoshop</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-check-circle text-green-400 mr-2"></i>
+                            <span>DaVinci Resolve</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 gradient-text">Services et projets</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Découvrez une sélection de mes projets les plus marquants, alliant créativité et technicité.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 3 -->
+                <div class="project-card rounded-xl overflow-hidden relative">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80" 
+                             alt="Montage créatif" 
+                             class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                            <h3 class="text-2xl font-bold mb-2">Court-métrage</h3>
+                            <p class="text-gray-300 mb-4">Montage et étalonnage pour un film indépendant</p>
+                            <button class="modal-open bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold self-start" data-project="3">
+                                Voir plus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="project-card rounded-xl overflow-hidden relative">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1633613286848-e6f43bbafb8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Animation logo" 
+                             class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                            <h3 class="text-2xl font-bold mb-2">Animation de logo</h3>
+                            <p class="text-gray-300 mb-4">Identité animée pour une startup tech</p>
+                            <button class="modal-open bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold self-start" data-project="4">
+                                Voir plus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="project-card rounded-xl overflow-hidden relative">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                             alt="Publicité" 
+                             class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                            <h3 class="text-2xl font-bold mb-2">Campagne publicitaire</h3>
+                            <p class="text-gray-300 mb-4">Post-production pour une marque internationale</p>
+                            <button class="modal-open bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold self-start" data-project="5">
+                                Voir plus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="project-card rounded-xl overflow-hidden relative">
+                    <div class="relative h-80">
+                        <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" 
+                             alt="Documentaire" 
+                             class="w-full h-full object-cover">
+                        <div class="project-overlay absolute inset-0 flex flex-col justify-end p-6">
+                            <h3 class="text-2xl font-bold mb-2">Documentaire</h3>
+                            <p class="text-gray-300 mb-4">Montage et effets pour un film documentaire</p>
+                            <button class="modal-open bg-gradient-to-r from-blue-500 to-purple-600 text-white px-4 py-2 rounded-full text-sm font-bold self-start" data-project="6">
+                                Voir plus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-16">
+                <a href="#" class="inline-block border-2 border-blue-400 text-blue-400 hover:bg-blue-400 hover:text-white px-8 py-3 rounded-full font-bold transition-colors duration-300">
+                    Voir tous les projets
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gradient-to-b from-black to-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 gradient-text">Mes services</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+                    Des solutions sur mesure pour donner vie à vos projets vidéo.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card p-8 rounded-xl transform transition-all duration-300 hover:shadow-xl">
+                    <div class="service-icon text-5xl mb-6 text-blue-400">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Montage vidéo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Montage créatif et rythmé pour donner du punch à vos vidéos. J'adapte mon style à votre projet, que ce soit pour un clip, un documentaire ou une publicité.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Montage dynamique</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Étalonnage professionnel</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Sound design</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Service 2 - Animation logo -->
+                <div class="service-card p-8 rounded-xl transform transition-all duration-300 hover:shadow-xl">
+                    <div class="service-icon text-5xl mb-6 text-blue-400">
+                        <i class="fas fa-signature"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Animation de logo</h3>
+                    <p class="text-gray-300 mb-6">
+                        Donnez vie à votre identité visuelle avec des animations de logo personnalisées et mémorables, parfaites pour vos vidéos et présentations.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Animation sur mesure</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Intégration fluide</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-400 mt-1 mr-2"></i>
+                            <span>Variantes pour différents usages</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <p class="text-xl mb-8">
+                    Vous avez un projet spécifique ? Parlons-en !
+                </p>
+                <a href="#contact" class="neon-btn inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-8 py-4 rounded-full font-bold text-lg transition-all duration-300 hover:shadow-lg">
+                    Me contacter
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 
+                    </p>
+                </div>
+                
+                
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <h3 class="text-2xl font-bold mb-6">Ou contactez-moi directement</h3>
+                    <div class="flex justify-center space-x-6">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="mt-6 text-gray-400">
+                        <i class="fas fa-envelope mr-2"></i> nans.thiery@icloud.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold gradient-text">NANS</a>
+                    <p class="text-gray-400 mt-2">Vidéaste & Monteur VFX Freelance</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-400 hover:text-white">Accueil</a>
+                    <a href="#about" class="text-gray-400 hover:text-white">À propos</a>
+                    <a href="#portfolio" class="text-gray-400 hover:text-white">Portfolio</a>
+                    <a href="#services" class="text-gray-400 hover:text-white">Services</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">
+                    &copy; 2023 Nans Vidéo. Tous droits réservés.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Mentions légales</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Modals -->
+    <!-- Modal 3 -->
+    <div class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4" id="modal-3">
+        <div class="relative bg-gray-900 rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <button class="modal-close absolute top-4 right-4 text-white text-2xl z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <div class="relative h-80 md:h-96 rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1332&q=80" 
+                                 alt="Montage créatif" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">Court-métrage</h3>
+                        <p class="text-gray-300 mb-6">
+                            Montage et étalonnage pour un film indépendant explorant des thèmes psychologiques. Travail sur le rythme narratif et l'ambiance visuelle pour renforcer l'impact émotionnel.
+                        </p>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Technologies utilisées</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Premiere Pro</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">DaVinci Resolve</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">After Effects</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Sound Design</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Client</h4>
+                            <p class="text-gray-300">Production cinéma indépendant</p>
+                        </div>
+                        <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold">
+                            Voir la vidéo complète
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4 -->
+    <div class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4" id="modal-4">
+        <div class="relative bg-gray-900 rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <button class="modal-close absolute top-4 right-4 text-white text-2xl z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <div class="relative h-80 md:h-96 rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1633613286848-e6f43bbafb8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                 alt="Animation logo" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">Animation de logo</h3>
+                        <p class="text-gray-300 mb-6">
+                            Création d'une identité animée pour une startup tech. Animation fluide intégrant les valeurs de l'entreprise avec des éléments géométriques dynamiques et des effets de lumière.
+                        </p>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Technologies utilisées</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">After Effects</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Illustrator</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Expressions</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">3D Layers</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Client</h4>
+                            <p class="text-gray-300">Startup technologique</p>
+                        </div>
+                        <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold">
+                            Voir la vidéo complète
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5 -->
+    <div class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4" id="modal-5">
+        <div class="relative bg-gray-900 rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <button class="modal-close absolute top-4 right-4 text-white text-2xl z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <div class="relative h-80 md:h-96 rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" 
+                                 alt="Publicité" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">Campagne publicitaire</h3>
+                        <p class="text-gray-300 mb-6">
+                            Post-production pour une campagne publicitaire internationale incluant étalonnage, intégration de graphiques animés et optimisation pour différents supports de diffusion.
+                        </p>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Technologies utilisées</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">DaVinci Resolve</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">After Effects</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Premiere Pro</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Color Grading</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Client</h4>
+                            <p class="text-gray-300">Agence de publicité internationale</p>
+                        </div>
+                        <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold">
+                            Voir la vidéo complète
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6 -->
+    <div class="modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-90 p-4" id="modal-6">
+        <div class="relative bg-gray-900 rounded-xl max-w-4xl w-full max-h-screen overflow-y-auto">
+            <button class="modal-close absolute top-4 right-4 text-white text-2xl z-50">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 md:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <div class="relative h-80 md:h-96 rounded-xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" 
+                                 alt="Documentaire" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-4 gradient-text">Documentaire</h3>
+                        <p class="text-gray-300 mb-6">
+                            Montage et effets pour un film documentaire explorant des archives historiques. Travail de restauration d'images, intégration d'éléments graphiques et création d'une narration visuelle cohérente.
+                        </p>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Technologies utilisées</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Premiere Pro</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">After Effects</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Restoration</span>
+                                <span class="bg-gray-800 text-blue-400 px-3 py-1 rounded-full text-sm">Archives</span>
+                            </div>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-bold mb-2 text-white">Client</h4>
+                            <p class="text-gray-300">Chaîne de télévision éducative</p>
+                        </div>
+                        <a href="#" class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-3 rounded-full font-bold">
+                            Voir la vidéo complète
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.querySelector('.md\\:hidden');
+            const mobileMenu = document.querySelector('.hidden.md\\:flex');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+                mobileMenu.classList.toggle('flex-col');
+                mobileMenu.classList.toggle('absolute');
+                mobileMenu.classList.toggle('top-16');
+                mobileMenu.classList.toggle('right-0');
+                mobileMenu.classList.toggle('bg-gray-900');
+                mobileMenu.classList.toggle('p-4');
+                mobileMenu.classList.toggle('space-y-4');
+                mobileMenu.classList.toggle('space-x-0');
+                mobileMenu.classList.toggle('w-full');
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        if (!mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            mobileMenu.classList.remove('flex');
+                        }
+                    }
+                });
+            });
+            
+            // Modal functionality
+            const modalButtons = document.querySelectorAll('.modal-open');
+            const modals = document.querySelectorAll('.modal');
+            const closeButtons = document.querySelectorAll('.modal-close');
+            
+            modalButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const projectId = this.getAttribute('data-project');
+                    const modal = document.getElementById(`modal-${projectId}`);
+                    
+                    if (modal) {
+                        modal.classList.add('active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            closeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const modal = this.closest('.modal');
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                });
+            });
+            
+            // Close modal when clicking outside
+            modals.forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            });
+            
+            // Close modal with ESC key
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    modals.forEach(modal => {
+                        if (modal.classList.contains('active')) {
+                            modal.classList.remove('active');
+                            document.body.style.overflow = 'auto';
+                        }
+                    });
+                }
+            });
+            
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.project-card, .service-card').forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+<p style="border-radius: 8px; text-align: center; font-size: 12px; color: #fff; margin-top: 16px;position: fixed; left: 8px; bottom: 8px; z-index: 10; background: rgba(0, 0, 0, 0.8); padding: 4px 8px;">Made with <img src="https://enzostvs-deepsite.hf.space/logo.svg" alt="DeepSite Logo" style="width: 16px; height: 16px; vertical-align: middle;display:inline-block;margin-right:3px;filter:brightness(0) invert(1);"><a href="https://enzostvs-deepsite.hf.space" style="color: #fff;text-decoration: underline;" target="_blank" >DeepSite</a> - 🧬 <a href="https://enzostvs-deepsite.hf.space?remix=yBlvck/site-portfolio-v3" style="color: #fff;text-decoration: underline;" target="_blank" >Remix</a></p></body>
+</html>
